@@ -1,0 +1,26 @@
+-- Liaison factures ↔ fournisseurs : verification et mise a jour des lignes existantes
+-- Executer dans SQL Developer si des factures ont ID_FOURNISSEUR NULL mais type Achat/Fournisseur.
+
+-- 1) Verifier les factures sans lien fournisseur
+SELECT ID_FACTURE, TYPE_FACTURE, NOM_RAISON_SOCIALE, ID_FOURNISSEUR, ID_CLIENT
+FROM FACTURE
+WHERE ID_FOURNISSEUR IS NULL
+  AND (UPPER(TYPE_FACTURE) LIKE '%FOURN%'
+       OR UPPER(TYPE_FACTURE) LIKE '%ACHAT%'
+       OR UPPER(TYPE_FACTURE) LIKE '%APPRO%');
+
+-- 2) Lier automatiquement quand NOM_RAISON_SOCIALE = ID fournisseur numerique
+UPDATE FACTURE F
+SET ID_FOURNISSEUR = TO_NUMBER(TRIM(F.NOM_RAISON_SOCIALE)),
+    ID_CLIENT = NULL
+WHERE F.ID_FOURNISSEUR IS NULL
+  AND REGEXP_LIKE(TRIM(F.NOM_RAISON_SOCIALE), '^[0-9]+$')
+  AND EXISTS (
+        SELECT 1 FROM FOURNISSEUR FR
+        WHERE FR.ID_FOURNISSEUR = TO_NUMBER(TRIM(F.NOM_RAISON_SOCIALE))
+      )
+  AND (UPPER(F.TYPE_FACTURE) LIKE '%FOURN%'
+       OR UPPER(F.TYPE_FACTURE) LIKE '%ACHAT%'
+       OR UPPER(F.TYPE_FACTURE) LIKE '%APPRO%');
+
+COMMIT;

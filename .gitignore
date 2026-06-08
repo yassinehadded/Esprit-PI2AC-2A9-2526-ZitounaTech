@@ -1,0 +1,87 @@
+# =============================================================================
+# ZitounaTech — Git ignore rules (ESPRIT / GitHub publication)
+# =============================================================================
+
+# --- Secrets & credentials (NEVER commit) ---
+.env
+.env.local
+.env.production
+.env.development
+.env.txt
+.env.*.local
+*.pem
+*.key
+*.p12
+secrets/
+credentials/
+
+# --- Qt Creator / IDE ---
+*.pro.user
+*.pro.user.*
+*.autosave
+.qtcreator/
+.qmake.stash
+*.qmlc
+*.jsc
+*.creator
+*.creator.user
+*.includes
+*.files
+*.config
+
+# --- CMake (future-proof) ---
+CMakeCache.txt
+CMakeFiles/
+cmake-build-*/
+CMakeLists.txt.user
+compile_commands.json
+
+# --- Build outputs ---
+build/
+debug/
+release/
+projet-qt-integration/
+*.exe
+*.dll
+*.o
+*.obj
+*.a
+*.lib
+*.so
+*.dylib
+*.pdb
+*.ilk
+*.exp
+*.stackdump
+
+# --- qmake / make generated ---
+Makefile
+Makefile.*
+object_script.*.Debug
+object_script.*.Release
+ui_*.h
+moc_*.cpp
+moc_*.h
+qrc_*.cpp
+
+# --- Qt / clangd cache ---
+.qtc_clangd/
+.clangd/
+.cache/
+
+# --- OS / editor ---
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*~
+.vscode/
+.idea/
+
+# --- Logs & temp ---
+*.log
+*.tmp
+*.bak
+
+# --- Allow safe templates ---
+!.env.example
